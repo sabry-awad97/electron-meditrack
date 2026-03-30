@@ -1,0 +1,16 @@
+entityType,entityIdentifier,number,type,isPrimary,isActive,notes
+staff,EMP000,+1-555-0100,MOBILE,true,true,Primary contact
+staff,EMP000,+1-555-0101,WORK,false,true,Office line
+staff,EMP001,+1-555-0200,MOBILE,true,true,Primary contact
+staff,EMP001,+1-555-0203,HOME,false,true,Home phone
+staff,EMP002,+1-555-0201,MOBILE,true,true,Primary contact
+staff,EMP002,+1-555-0204,WORK,false,true,Direct line
+staff,EMP003,+1-555-0202,MOBILE,true,true,Primary contact
+customer,alice.johnson@email.com,+1-555-1001,MOBILE,true,true,Primary contact
+customer,alice.johnson@email.com,+1-555-1011,HOME,false,true,Home phone
+customer,bob.williams@email.com,+1-555-1002,MOBILE,true,true,Primary contact
+customer,bob.williams@email.com,+1-555-1012,WORK,false,true,Work phone
+customer,carol.martinez@email.com,+1-555-1003,MOBILE,true,true,Primary contact
+customer,david.chen@email.com,+1-555-1004,HOME,true,true,Primary contact
+customer,david.chen@email.com,+1-555-1014,MOBILE,false,true,Mobile phone
+customer,emma.davis@email.com,+1-555-1005,MOBILE,true,true,Primary contact

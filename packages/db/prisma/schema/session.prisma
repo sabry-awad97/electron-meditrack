@@ -1,0 +1,32 @@
+// ============================================================================
+// SESSION MANAGEMENT
+// User sessions for authentication tracking
+// ============================================================================
+
+/// Session entity for tracking active user sessions
+model Session {
+    id             String   @id @default(uuid())
+    userId         String // UUID foreign key to User.id
+    branchId       String // UUID foreign key to Branch.id
+    token          String   @unique // JWT or session token
+    deviceId       String? // Device identifier for multi-device tracking
+    deviceName     String? // Human-readable device name
+    ipAddress      String? // IP address of login
+    userAgent      String? // Browser/client user agent
+    expiresAt      DateTime // Session expiration timestamp
+    lastActivityAt DateTime @default(now()) // Last activity timestamp for timeout
+    isActive       Boolean  @default(true) // Active session flag
+    createdAt      DateTime @default(now())
+
+    // Relations
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+    branch Branch @relation(fields: [branchId], references: [id])
+
+    @@index([userId])
+    @@index([token])
+    @@index([branchId])
+    @@index([expiresAt])
+    @@index([isActive])
+    @@index([userId, isActive]) // Active sessions per user
+    @@index([branchId, isActive]) // Active sessions per branch
+}

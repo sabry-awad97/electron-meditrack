@@ -1,0 +1,52 @@
+{
+  "name": "electron",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && electron-builder",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@meditrack/api": "workspace:*",
+    "@meditrack/db": "workspace:*",
+    "@meditrack/hooks": "workspace:*",
+    "@meditrack/schema": "workspace:*",
+    "@orpc/client": "^1.13.7",
+    "@orpc/server": "^1.13.7",
+    "@orpc/tanstack-query": "^1.13.7",
+    "@prisma/adapter-libsql": "^7.5.0",
+    "@prisma/client": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "@tanstack/react-router": "^1.167.3",
+    "bcryptjs": "^3.0.3",
+    "jsonwebtoken": "^9.0.3",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "winston": "^3.19.0",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@meditrack/config": "workspace:*",
+    "@tailwindcss/vite": "^4.2.1",
+    "@tanstack/react-router-devtools": "^1.166.9",
+    "@tanstack/router-plugin": "^1.166.12",
+    "@types/node": "catalog:",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "buffer": "^6.0.3",
+    "electron": "^41.0.2",
+    "electron-builder": "^26.8.1",
+    "tailwindcss": "^4.2.1",
+    "typescript": "catalog:",
+    "vite": "^8.0.0",
+    "vite-plugin-electron": "^0.29.1",
+    "vitest": "^4.1.0"
+  }
+}

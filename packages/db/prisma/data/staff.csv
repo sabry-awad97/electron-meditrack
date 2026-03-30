@@ -1,0 +1,5 @@
+employeeId,firstName,lastName,email,position,department,branchCode,hireDate
+EMP000,Admin,User,admin@pharmacy.com,System Administrator,IT,MAIN,2020-01-01
+EMP001,John,Smith,john.smith@pharmacy.com,Pharmacist,Pharmacy,MAIN,2023-01-15
+EMP002,Sarah,Johnson,sarah.johnson@pharmacy.com,Manager,Management,MAIN,2022-06-01
+EMP003,Mike,Davis,mike.davis@pharmacy.com,Cashier,Sales,DT001,2023-03-10

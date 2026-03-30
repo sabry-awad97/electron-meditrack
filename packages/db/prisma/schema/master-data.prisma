@@ -1,0 +1,67 @@
+// ============================================================================
+// MASTER DATA ENTITIES
+// Category, Company, Location - stable reference data
+// ============================================================================
+
+/// Category for organizing products
+model Category {
+    id          String   @id @default(uuid())
+    name        String   @unique
+    icon        String
+    description String?
+    isActive    Boolean  @default(true)
+    sortOrder   Int      @default(0)
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    // Relations
+    products Product[]
+
+    @@index([isActive])
+    @@index([sortOrder])
+}
+
+/// Pharmaceutical manufacturer/company
+model Company {
+    id          String   @id @default(uuid())
+    name        String   @unique
+    code        String?  @unique
+    country     String?
+    website     String?
+    email       String?
+    phone       String?
+    description String?
+    isActive    Boolean  @default(true)
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    // Relations
+    products Product[]
+
+    @@index([isActive])
+    @@index([code])
+}
+
+/// Physical storage location in pharmacy (branch-specific)
+model Location {
+    id          String       @id @default(uuid())
+    branchId    String // UUID foreign key to Branch.id
+    code        String // Location code within branch (e.g., "A1", "Fridge-1")
+    name        String
+    type        LocationType
+    zone        String?
+    description String?
+    isActive    Boolean      @default(true)
+    createdAt   DateTime     @default(now())
+    updatedAt   DateTime     @updatedAt
+
+    // Relations
+    branch   Branch    @relation(fields: [branchId], references: [id], onDelete: Cascade)
+    products Product[]
+
+    @@unique([branchId, code]) // Code must be unique within branch
+    @@index([branchId])
+    @@index([isActive])
+    @@index([code])
+    @@index([type])
+}

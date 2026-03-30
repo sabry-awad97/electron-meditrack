@@ -1,0 +1,76 @@
+// ============================================================================
+// INVENTORY MANAGEMENT
+// Products and batches - core inventory entities
+// ============================================================================
+
+/// Product/medication master data (shared across branches)
+model Product {
+    id         String   @id @default(uuid())
+    name       String
+    sku        String   @unique // Global SKU
+    barcode    String   @unique // Global barcode
+    categoryId String // UUID foreign key to Category.id
+    companyId  String? // UUID foreign key to Company.id
+    locationId String? // UUID foreign key to Location.id (Default/suggested location)
+    price      Float // Base price per base unit (can be overridden per branch)
+    notes      String?
+    isActive   Boolean  @default(true)
+    createdAt  DateTime @default(now())
+    updatedAt  DateTime @updatedAt
+
+    // Relations
+    category             Category              @relation(fields: [categoryId], references: [id])
+    company              Company?              @relation(fields: [companyId], references: [id])
+    location             Location?             @relation(fields: [locationId], references: [id])
+    unitConfig           ProductUnitConfig?
+    branchInventory      BranchInventory[] // Stock levels per branch
+    batches              ProductBatch[]
+    orderLineItems       OrderLineItem[]
+    heldTransactionItems HeldTransactionItem[]
+    saleTransactionItems SaleTransactionItem[]
+
+    // Note: Data validation constraints enforced at application level:
+    // - price > 0
+
+    @@index([sku])
+    @@index([barcode])
+    @@index([categoryId])
+    @@index([companyId])
+    @@index([locationId])
+    @@index([isActive])
+    @@index([categoryId, isActive]) // Active products per category
+}
+
+/// Specific batch/lot of a product (can be branch-specific or shared)
+model ProductBatch {
+    id            String   @id @default(uuid())
+    productId     String // UUID foreign key to Product.id
+    batchNumber   String
+    expiryDate    DateTime
+    purchasePrice Float
+    supplier      String?
+    branchId      String? // UUID foreign key to Branch.id (Optional: batch specific to a branch)
+    quantity      Int      @default(0) // Available quantity in this batch
+    receivedDate  DateTime @default(now())
+    isActive      Boolean  @default(true)
+    createdAt     DateTime @default(now())
+    updatedAt     DateTime @updatedAt
+
+    // Relations
+    product              Product               @relation(fields: [productId], references: [id], onDelete: Cascade)
+    branch               Branch?               @relation(fields: [branchId], references: [id], onDelete: SetNull)
+    orderLineItems       OrderLineItem[]
+    heldTransactionItems HeldTransactionItem[]
+    saleTransactionItems SaleTransactionItem[]
+
+    // Note: Data validation constraints enforced at application level:
+    // - quantity >= 0, purchasePrice > 0, expiryDate > receivedDate
+
+    @@unique([productId, batchNumber])
+    @@index([productId])
+    @@index([branchId])
+    @@index([expiryDate])
+    @@index([isActive])
+    @@index([branchId, expiryDate]) // Expiring batches per branch
+    @@index([productId, isActive]) // Active batches per product
+}

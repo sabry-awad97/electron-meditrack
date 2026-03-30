@@ -1,0 +1,11 @@
+name,abbreviation,description
+Tablet,tab,Individual tablet
+Capsule,cap,Individual capsule
+Strip,strip,Blister strip containing multiple units
+Box,box,Box containing multiple strips or bottles
+Bottle,btl,Bottle containing liquid or multiple units
+Vial,vial,Small bottle for injectable medications
+Ampule,amp,Sealed glass container for injectable medications
+Sachet,sach,Small sealed packet
+Tube,tube,Tube for creams ointments or gels
+Piece,pc,Individual piece or unit

@@ -1,0 +1,3 @@
+{
+  "extends": "@meditrack/config/tsconfig.base.json"
+}

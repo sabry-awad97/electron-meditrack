@@ -1,0 +1,37 @@
+// ============================================================================
+// AUDIT TRAIL
+// Immutable audit logs for compliance and security
+// ============================================================================
+
+/// Audit log entity for tracking all critical actions
+/// Immutable - no UPDATE or DELETE operations allowed
+model AuditLog {
+    id           String   @id @default(uuid())
+    userId       String? // UUID foreign key to User.id (null for system actions)
+    username     String? // Denormalized username for performance
+    branchId     String? // UUID foreign key to Branch.id
+    action       String // Action performed (e.g., "user:login", "sale:create")
+    resource     String // Resource type (e.g., "user", "sale", "inventory")
+    resourceId   String? // ID of affected resource
+    details      String? // JSON string with additional details
+    ipAddress    String? // IP address of action
+    userAgent    String? // User agent of action
+    success      Boolean  @default(true) // Action success flag
+    errorMessage String? // Error message if action failed
+    timestamp    DateTime @default(now()) // Action timestamp
+
+    // Relations
+    user   User?   @relation(fields: [userId], references: [id])
+    branch Branch? @relation(fields: [branchId], references: [id])
+
+    @@index([userId])
+    @@index([branchId])
+    @@index([action])
+    @@index([resource])
+    @@index([timestamp])
+    @@index([success])
+    @@index([userId, timestamp]) // User activity timeline
+    @@index([branchId, timestamp]) // Branch activity timeline
+    @@index([resource, resourceId]) // Resource audit trail
+    @@index([action, success]) // Failed actions by type
+}

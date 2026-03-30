@@ -1,0 +1,24 @@
+{
+  appId: "com.meditrack.electron",
+  productName: "MediTrack Electron",
+  directories: {
+    output: "release/${version}",
+  },
+  files: ["dist-electron", "dist"],
+  win: {
+    target: [
+      {
+        target: "nsis",
+        arch: ["x64"],
+      },
+    ],
+  },
+  mac: {
+    target: ["dmg"],
+    category: "public.app-category.productivity",
+  },
+  linux: {
+    target: ["AppImage"],
+    category: "Utility",
+  },
+}

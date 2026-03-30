@@ -1,0 +1,32 @@
+// ============================================================================
+// CUSTOMER MANAGEMENT
+// Customer information and loyalty tracking
+// ============================================================================
+
+/// Customer information (shared across branches)
+model Customer {
+    id             String    @id @default(uuid())
+    name           String
+    email          String    @unique
+    dateOfBirth    DateTime?
+    address        String?
+    city           String?
+    state          String?
+    postalCode     String?
+    notes          String?
+    lastVisit      DateTime? // Last visit date
+    totalPurchases Float     @default(0) // Total purchase amount
+    loyaltyPoints  Int       @default(0) // Loyalty points balance
+    isActive       Boolean   @default(true)
+    createdAt      DateTime  @default(now())
+    updatedAt      DateTime  @updatedAt
+
+    // Relations
+    branches         CustomerBranch[] // Branch-specific data
+    phoneNumbers     PhoneNumber[] // Phone numbers for this customer
+    heldTransactions HeldTransaction[]
+    saleTransactions SaleTransaction[]
+
+    @@index([email])
+    @@index([isActive])
+}

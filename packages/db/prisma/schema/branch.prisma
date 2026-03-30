@@ -1,0 +1,91 @@
+// ============================================================================
+// BRANCH MANAGEMENT
+// Multi-branch support with data isolation
+// ============================================================================
+
+/// Branch/Store entity for multi-location support
+model Branch {
+    id             String   @id @default(uuid())
+    code           String   @unique // Short code (e.g., "BR001", "MAIN")
+    name           String // Branch name (e.g., "Main Store", "Downtown Branch")
+    address        String?
+    city           String?
+    state          String?
+    country        String?
+    postalCode     String?
+    phone          String?
+    email          String?
+    taxRate        Float    @default(0) // Default tax rate for this branch
+    isActive       Boolean  @default(true)
+    isHeadquarters Boolean  @default(false) // Flag for main branch
+    createdAt      DateTime @default(now())
+    updatedAt      DateTime @updatedAt
+
+    // Relations
+    locations        Location[]
+    branchInventory  BranchInventory[]
+    productBatches   ProductBatch[]
+    staffMembers     StaffMember[]
+    registers        Register[]
+    heldTransactions HeldTransaction[]
+    saleTransactions SaleTransaction[]
+    customerBranches CustomerBranch[]
+    sessions         Session[]
+    auditLogs        AuditLog[]
+
+    @@index([code])
+    @@index([isActive])
+    @@index([isHeadquarters])
+}
+
+/// Branch-specific inventory levels
+model BranchInventory {
+    id        String   @id @default(uuid())
+    branchId  String // UUID foreign key to Branch.id
+    productId String // UUID foreign key to Product.id
+    stock     Int      @default(0) // Stock in base units for this branch
+    minStock  Int      @default(0) // Minimum stock level (reorder point)
+    maxStock  Int? // Maximum stock level
+    isActive  Boolean  @default(true)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    // Relations
+    branch  Branch  @relation(fields: [branchId], references: [id], onDelete: Cascade)
+    product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+    // Note: Data validation constraints enforced at application level:
+    // - stock >= 0, minStock >= 0, maxStock >= minStock (if not null)
+
+    @@unique([branchId, productId])
+    @@index([branchId])
+    @@index([productId])
+    @@index([isActive])
+    @@index([branchId, isActive]) // Composite index for active inventory per branch
+    @@index([productId, isActive]) // Composite index for active inventory per product
+}
+
+/// Customer-Branch relationship (tracks preferred branch and branch-specific data)
+model CustomerBranch {
+    id             String    @id @default(uuid())
+    customerId     String // UUID foreign key to Customer.id
+    branchId       String // UUID foreign key to Branch.id
+    isPrimary      Boolean   @default(false) // Primary branch for this customer
+    lastVisit      DateTime?
+    visitCount     Int       @default(0)
+    totalPurchases Float     @default(0) // Total purchases at this branch
+    loyaltyPoints  Int       @default(0) // Branch-specific loyalty points
+    createdAt      DateTime  @default(now())
+    updatedAt      DateTime  @updatedAt
+
+    // Relations
+    customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+    branch   Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+    @@unique([customerId, branchId])
+    @@index([customerId])
+    @@index([branchId])
+    @@index([isPrimary])
+    @@index([customerId, isPrimary]) // Find primary branch for customer
+    @@index([branchId, lastVisit]) // Recent visitors per branch
+}

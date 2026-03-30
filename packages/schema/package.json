@@ -1,0 +1,22 @@
+{
+  "name": "@meditrack/schema",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./system": "./src/system.ts",
+    "./auth": "./src/auth.ts"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@meditrack/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

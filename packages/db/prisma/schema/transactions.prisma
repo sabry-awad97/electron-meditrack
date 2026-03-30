@@ -1,0 +1,135 @@
+// ============================================================================
+// TRANSACTION MANAGEMENT
+// Held transactions, cart items, and payments
+// ============================================================================
+
+/// Held transaction (suspended for later completion)
+model HeldTransaction {
+    id                      String            @id @default(uuid())
+    branchId                String // UUID foreign key to Branch.id
+    holdNumber              String            @unique // HOLD-BRANCHCODE-YYYYMMDD-XXX
+    customerId              String? // UUID foreign key to Customer.id
+    cashierId               String // UUID foreign key to StaffMember.id
+    registerId              String // UUID foreign key to Register.id
+    taxRate                 Float             @default(0)
+    additionalDiscountType  DiscountType?
+    additionalDiscountValue Float?
+    subtotal                Float
+    total                   Float
+    itemCount               Int
+    status                  TransactionStatus @default(HELD)
+    resumedAt               DateTime?
+    resumedBy               String? // UUID foreign key to StaffMember.id
+    expiresAt               DateTime
+    createdAt               DateTime          @default(now())
+    updatedAt               DateTime          @updatedAt
+
+    // Relations
+    branch         Branch                @relation(fields: [branchId], references: [id])
+    customer       Customer?             @relation(fields: [customerId], references: [id])
+    cashier        StaffMember           @relation(fields: [cashierId], references: [id])
+    orderLineItems OrderLineItem[]
+    payments       Payment[]
+    items          HeldTransactionItem[]
+
+    // Note: Data validation constraints enforced at application level:
+    // - subtotal >= 0, total >= 0, itemCount > 0, taxRate >= 0 AND taxRate <= 1
+    register Register @relation(fields: [registerId], references: [id])
+
+    @@index([branchId])
+    @@index([holdNumber])
+    @@index([customerId])
+    @@index([cashierId])
+    @@index([registerId])
+    @@index([status])
+    @@index([expiresAt])
+    @@index([createdAt])
+    @@index([branchId, status]) // Active transactions per branch
+}
+
+/// Order line item (line item in held transaction)
+model OrderLineItem {
+    id                String        @id @default(uuid())
+    heldTransactionId String // UUID foreign key to HeldTransaction.id
+    productId         String // UUID foreign key to Product.id
+    unitId            String // UUID foreign key to Unit.id
+    batchId           String? // UUID foreign key to ProductBatch.id
+    quantity          Int // Quantity in base units
+    unitQuantity      Int // Quantity in selected unit
+    unitPrice         Float // Price per selected unit
+    purchasePrice     Float? // Purchase price per selected unit
+    basePurchasePrice Float? // Purchase price per base unit
+    discountType      DiscountType?
+    discountValue     Float?
+    priority          Priority?
+    notes             String?
+    // Denormalized fields for cart restoration
+    name              String // Product name (denormalized)
+    sku               String // Product SKU (denormalized)
+    price             Float // Original product price (denormalized)
+    unitName          String // Unit name (denormalized)
+    baseStock         Int // Available stock in base units (denormalized)
+    locationCode      String? // Location code (denormalized)
+    companyName       String? // Company name (denormalized)
+    batchNumber       String? // Batch number (denormalized)
+    expiryDate        String? // Expiry date (denormalized)
+    createdAt         DateTime      @default(now())
+    updatedAt         DateTime      @updatedAt
+
+    // Relations
+    heldTransaction HeldTransaction @relation(fields: [heldTransactionId], references: [id], onDelete: Cascade)
+    product         Product         @relation(fields: [productId], references: [id])
+    unit            Unit            @relation(fields: [unitId], references: [id])
+    batch           ProductBatch?   @relation(fields: [batchId], references: [id])
+
+    @@index([heldTransactionId])
+    @@index([productId])
+    @@index([unitId])
+    @@index([batchId])
+}
+
+/// Payment method and amount
+model Payment {
+    id                String        @id @default(uuid())
+    heldTransactionId String? // UUID foreign key to HeldTransaction.id
+    saleTransactionId String? // UUID foreign key to SaleTransaction.id
+    method            PaymentMethod
+    amount            Float
+    reference         String? // Transaction ID, check number, etc.
+    createdAt         DateTime      @default(now())
+    updatedAt         DateTime      @updatedAt
+
+    // Relations
+    heldTransaction HeldTransaction? @relation(fields: [heldTransactionId], references: [id], onDelete: Cascade)
+    saleTransaction SaleTransaction? @relation(fields: [saleTransactionId], references: [id], onDelete: Cascade)
+
+    // Note: Payment must belong to exactly one transaction type (enforced at application level)
+
+    @@index([method])
+    @@index([heldTransactionId])
+    @@index([saleTransactionId])
+    @@index([createdAt])
+}
+
+/// Audit log for held transaction items (for reporting)
+model HeldTransactionItem {
+    id                String        @id @default(uuid())
+    heldTransactionId String // UUID foreign key to HeldTransaction.id
+    productId         String // UUID foreign key to Product.id
+    batchId           String? // UUID foreign key to ProductBatch.id
+    quantity          Int
+    unitPrice         Float
+    discountType      DiscountType?
+    discountValue     Float?
+    priority          Priority?
+    createdAt         DateTime      @default(now())
+
+    // Relations
+    heldTransaction HeldTransaction @relation(fields: [heldTransactionId], references: [id], onDelete: Cascade)
+    product         Product         @relation(fields: [productId], references: [id])
+    batch           ProductBatch?   @relation(fields: [batchId], references: [id])
+
+    @@index([heldTransactionId])
+    @@index([productId])
+    @@index([batchId])
+}

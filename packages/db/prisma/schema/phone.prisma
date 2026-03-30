@@ -1,0 +1,29 @@
+// ============================================================================
+// PHONE NUMBER MANAGEMENT
+// Phone numbers for staff, customers, and other entities
+// ============================================================================
+
+/// Phone number model for storing contact information
+model PhoneNumber {
+    id        String    @id @default(uuid())
+    number    String // Phone number (formatted or raw)
+    type      PhoneType @default(MOBILE)
+    isPrimary Boolean   @default(false) // Primary contact number
+    isActive  Boolean   @default(true)
+    notes     String? // Additional notes (e.g., "Available 9-5")
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
+
+    // Polymorphic relations - link to different entity types
+    staffMemberId String? // UUID foreign key to StaffMember.id
+    customerId    String? // UUID foreign key to Customer.id
+
+    // Relations
+    staffMember StaffMember? @relation(fields: [staffMemberId], references: [id], onDelete: Cascade)
+    customer    Customer?    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+    @@index([staffMemberId])
+    @@index([customerId])
+    @@index([number])
+    @@index([isPrimary])
+}

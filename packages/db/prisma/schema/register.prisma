@@ -1,0 +1,25 @@
+// ============================================================================
+// REGISTER MANAGEMENT
+// Point of sale registers/terminals
+// ============================================================================
+
+/// Register/Terminal for point of sale operations (master data)
+model Register {
+    id        String   @id @default(uuid())
+    code      String   @unique // Register code (e.g., "REG-001", "REG-002")
+    name      String // Register name (e.g., "Main Counter", "Express Lane")
+    branchId  String // UUID foreign key to Branch.id
+    isActive  Boolean  @default(true)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    // Relations
+    branch           Branch            @relation(fields: [branchId], references: [id], onDelete: Cascade)
+    heldTransactions HeldTransaction[]
+    saleTransactions SaleTransaction[]
+
+    @@index([code])
+    @@index([branchId])
+    @@index([isActive])
+    @@index([branchId, isActive]) // Active registers per branch
+}

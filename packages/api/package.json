@@ -1,0 +1,38 @@
+{
+  "name": "@meditrack/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check-types": "tsc --noEmit"
+  },
+  "exports": {
+    "./client": "./src/client/index.ts",
+    "./server": "./src/server/index.ts"
+  },
+  "dependencies": {
+    "@meditrack/db": "workspace:*",
+    "@meditrack/logger": "workspace:*",
+    "@meditrack/schema": "workspace:*",
+    "@orpc/client": "^1.13.7",
+    "@orpc/server": "^1.13.7",
+    "@orpc/tanstack-query": "^1.13.7",
+    "@types/jsonwebtoken": "^9.0.10",
+    "bcryptjs": "^3.0.3",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@meditrack/config": "workspace:*",
+    "@types/bcryptjs": "^2.4.6",
+    "electron": "^41.0.2",
+    "typescript": "catalog:",
+    "vitest": "^4.1.0"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "catalog:"
+  }
+}

@@ -1,0 +1,68 @@
+// ============================================================================
+// BASE CONFIGURATION
+// Generator, datasource, and shared enums
+// ============================================================================
+
+generator client {
+    provider     = "prisma-client"
+    output       = "../generated"
+    moduleFormat = "esm"
+    runtime      = "bun"
+}
+
+datasource db {
+    provider = "sqlite"
+}
+
+// ============================================================================
+// SHARED ENUMS
+// ============================================================================
+
+enum LocationType {
+    SHELF
+    FRIDGE
+    CABINET
+    DRAWER
+    COUNTER
+}
+
+enum DiscountType {
+    PERCENT
+    FIXED
+}
+
+enum Priority {
+    HIGH
+    MEDIUM
+    LOW
+}
+
+enum PaymentMethod {
+    CASH
+    CARD
+    INSURANCE
+    DIGITAL
+}
+
+enum TransactionStatus {
+    HELD
+    RESUMED
+    EXPIRED
+    COMPLETED
+    CANCELLED
+}
+
+enum UserRole {
+    ADMIN // Full system access
+    MANAGER // Branch management, reports
+    PHARMACIST // Medication dispensing, inventory
+    CASHIER // Sales transactions only
+}
+
+enum PhoneType {
+    MOBILE
+    HOME
+    WORK
+    FAX
+    OTHER
+}

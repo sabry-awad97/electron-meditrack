@@ -1,0 +1,59 @@
+// ============================================================================
+// UNIT MANAGEMENT
+// Unit definitions, conversions, and product unit configurations
+// ============================================================================
+
+/// User-defined unit of measurement
+model Unit {
+    id           String   @id @default(uuid())
+    name         String   @unique
+    abbreviation String   @unique
+    description  String?
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
+
+    // Relations
+    conversionsFrom UnitConversion[]    @relation("fromUnit")
+    conversionsTo   UnitConversion[]    @relation("toUnit")
+    productConfigs  ProductUnitConfig[]
+    orderLineItems  OrderLineItem[]
+
+    @@index([name])
+}
+
+/// Conversion between units (e.g., 1 strip = 10 tablets)
+model UnitConversion {
+    id         String   @id @default(uuid())
+    fromUnitId String // UUID foreign key to Unit.id
+    toUnitId   String // UUID foreign key to Unit.id
+    factor     Float    @default(1.0)
+    isDefault  Boolean  @default(false)
+    isEnabled  Boolean  @default(true)
+    createdAt  DateTime @default(now())
+    updatedAt  DateTime @updatedAt
+
+    // Relations
+    fromUnit Unit @relation("fromUnit", fields: [fromUnitId], references: [id], onDelete: Cascade)
+    toUnit   Unit @relation("toUnit", fields: [toUnitId], references: [id], onDelete: Cascade)
+
+    @@unique([fromUnitId, toUnitId])
+    @@index([fromUnitId])
+    @@index([toUnitId])
+    @@index([isDefault])
+}
+
+/// Product unit configuration (base unit + conversions)
+model ProductUnitConfig {
+    id         String   @id @default(uuid())
+    productId  String   @unique // UUID foreign key to Product.id
+    baseUnitId String // UUID foreign key to Unit.id
+    createdAt  DateTime @default(now())
+    updatedAt  DateTime @updatedAt
+
+    // Relations
+    product  Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+    baseUnit Unit    @relation(fields: [baseUnitId], references: [id])
+
+    @@index([productId])
+    @@index([baseUnitId])
+}

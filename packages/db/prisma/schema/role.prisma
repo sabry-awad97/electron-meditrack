@@ -1,0 +1,59 @@
+// ============================================================================
+// ROLE-BASED ACCESS CONTROL (RBAC)
+// Roles and permissions for authentication system
+// ============================================================================
+
+/// Role entity for RBAC
+/// Hierarchy: Admin (1) > Manager (2) > Pharmacist (3) > Cashier (4)
+model Role {
+    id          String   @id @default(uuid())
+    name        String   @unique // ADMIN, MANAGER, PHARMACIST, CASHIER
+    displayName String // Human-readable name
+    description String?
+    level       Int // 1=Admin, 2=Manager, 3=Pharmacist, 4=Cashier
+    isSystem    Boolean  @default(false) // System roles cannot be deleted
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    // Relations
+    users       User[]
+    permissions RolePermission[]
+
+    @@index([name])
+    @@index([level])
+    @@index([isSystem])
+}
+
+/// Permission entity for granular access control
+/// Format: resource:action (e.g., "sale:void", "inventory:adjust")
+model Permission {
+    id          String   @id @default(uuid())
+    name        String   @unique // resource:action
+    resource    String // e.g., "sale", "inventory", "user"
+    action      String // e.g., "create", "read", "update", "delete"
+    description String?
+    createdAt   DateTime @default(now())
+
+    // Relations
+    roles RolePermission[]
+
+    @@unique([resource, action])
+    @@index([resource])
+    @@index([name])
+}
+
+/// Junction table for Role-Permission many-to-many relationship
+model RolePermission {
+    id           String   @id @default(uuid())
+    roleId       String // UUID foreign key to Role.id
+    permissionId String // UUID foreign key to Permission.id
+    createdAt    DateTime @default(now())
+
+    // Relations
+    role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+    permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+    @@unique([roleId, permissionId])
+    @@index([roleId])
+    @@index([permissionId])
+}

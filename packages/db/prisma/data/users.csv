@@ -1,0 +1,5 @@
+username,employeeId,role,pin
+admin,EMP000,ADMIN,1234
+john.smith,EMP001,PHARMACIST,3456
+sarah.johnson,EMP002,MANAGER,2345
+mike.davis,EMP003,CASHIER,4567

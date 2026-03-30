@@ -1,0 +1,66 @@
+// ============================================================================
+// USER MANAGEMENT
+// Staff members and user authentication for desktop app
+// ============================================================================
+
+/// Staff member (employee) information
+model StaffMember {
+    id         String   @id @default(uuid())
+    employeeId String   @unique // Employee ID/Badge number
+    firstName  String
+    lastName   String
+    email      String   @unique
+    position   String // Job title (e.g., "Pharmacist", "Cashier", "Manager")
+    department String? // Department (e.g., "Pharmacy", "Sales", "Management")
+    branchId   String? // UUID foreign key to Branch.id (Primary branch for multi-branch staff)
+    hireDate   DateTime
+    isActive   Boolean  @default(true)
+    createdAt  DateTime @default(now())
+    updatedAt  DateTime @updatedAt
+
+    // Relations
+    branch           Branch?           @relation(fields: [branchId], references: [id], onDelete: SetNull)
+    users            User[] // One staff member can have multiple user accounts
+    phoneNumbers     PhoneNumber[] // Phone numbers for this staff member
+    heldTransactions HeldTransaction[]
+    saleTransactions SaleTransaction[]
+
+    @@index([employeeId])
+    @@index([email])
+    @@index([branchId])
+    @@index([isActive])
+    @@index([position])
+}
+
+/// User account for desktop app authentication
+model User {
+    id                  String    @id @default(uuid())
+    username            String    @unique // Login username
+    passwordHash        String // Hashed password for authentication
+    pin                 String? // Hashed PIN for quick switch (4-6 digits)
+    staffId             String // UUID foreign key to StaffMember.id
+    roleId              String // UUID foreign key to Role.id
+    role                UserRole  @default(CASHIER) // @deprecated Use roleId relation instead
+    failedLoginAttempts Int       @default(0) // Failed login counter for lockout
+    lockedUntil         DateTime? // Account lockout expiration
+    mustChangePassword  Boolean   @default(false) // Force password change flag
+    lastLoginIp         String? // Last login IP address
+    isActive            Boolean   @default(true)
+    lastLogin           DateTime?
+    createdAt           DateTime  @default(now())
+    updatedAt           DateTime  @updatedAt
+
+    // Relations
+    staff               StaffMember          @relation(fields: [staffId], references: [id], onDelete: Cascade)
+    userRole            Role                 @relation(fields: [roleId], references: [id])
+    sessions            Session[]
+    auditLogs           AuditLog[]
+    passwordResetTokens PasswordResetToken[]
+
+    @@index([username])
+    @@index([staffId])
+    @@index([roleId])
+    @@index([isActive])
+    @@index([role])
+    @@index([lockedUntil])
+}

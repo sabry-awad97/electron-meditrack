@@ -1,0 +1,65 @@
+// ============================================================================
+// SALES MANAGEMENT
+// Completed sale transactions and line items
+// ============================================================================
+
+/// Completed sale transaction
+model SaleTransaction {
+  id                      String        @id @default(uuid())
+  branchId                String // UUID foreign key to Branch.id
+  receiptNumber           String        @unique // RECEIPT-BRANCHCODE-YYYYMMDD-XXX
+  customerId              String? // UUID foreign key to Customer.id
+  cashierId               String // UUID foreign key to StaffMember.id
+  registerId              String // UUID foreign key to Register.id
+  taxRate                 Float
+  additionalDiscountType  DiscountType?
+  additionalDiscountValue Float?
+  subtotal                Float
+  totalDiscount           Float
+  taxAmount               Float
+  total                   Float
+  itemCount               Int
+  changeAmount            Float
+  notes                   String?
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+
+  // Relations
+  branch   Branch                @relation(fields: [branchId], references: [id])
+  customer Customer?             @relation(fields: [customerId], references: [id])
+  cashier  StaffMember           @relation(fields: [cashierId], references: [id])
+  register Register              @relation(fields: [registerId], references: [id])
+  items    SaleTransactionItem[]
+  payments Payment[]
+
+  @@index([branchId])
+  @@index([receiptNumber])
+  @@index([customerId])
+  @@index([cashierId])
+  @@index([registerId])
+  @@index([createdAt])
+}
+
+/// Sale transaction line item
+model SaleTransactionItem {
+  id                String        @id @default(uuid())
+  saleTransactionId String // UUID foreign key to SaleTransaction.id
+  productId         String // UUID foreign key to Product.id
+  batchId           String? // UUID foreign key to ProductBatch.id
+  quantity          Int
+  unitPrice         Float
+  discountType      DiscountType?
+  discountValue     Float?
+  lineTotal         Float
+  priority          Priority?
+  createdAt         DateTime      @default(now())
+
+  // Relations
+  saleTransaction SaleTransaction @relation(fields: [saleTransactionId], references: [id], onDelete: Cascade)
+  product         Product         @relation(fields: [productId], references: [id])
+  batch           ProductBatch?   @relation(fields: [batchId], references: [id])
+
+  @@index([saleTransactionId])
+  @@index([productId])
+  @@index([batchId])
+}

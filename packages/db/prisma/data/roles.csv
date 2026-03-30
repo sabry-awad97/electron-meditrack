@@ -1,0 +1,5 @@
+name,displayName,description,level,isSystem
+Admin,Administrator,Full system access - can manage users roles and all resources,1,true
+Manager,Branch Manager,Branch management - can manage inventory view reports and manage branch staff,2,true
+Pharmacist,Pharmacist,Pharmacy operations - can dispense medications manage inventory and process sales,3,true
+Cashier,Cashier,Point of sale operations - can process sales and handle customer transactions,4,true

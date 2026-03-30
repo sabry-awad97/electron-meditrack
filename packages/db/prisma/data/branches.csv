@@ -1,0 +1,4 @@
+code,name,address,city,state,country,postalCode,phone,email,taxRate,isHeadquarters
+MAIN,Main Store,123 Main Street,Springfield,IL,United States,62701,+1-555-0100,main@pharmacy.com,0.08,true
+DT001,Downtown Branch,456 Commerce Ave,Springfield,IL,United States,62702,+1-555-0101,downtown@pharmacy.com,0.08,false
+AP001,Airport Branch,789 Terminal Road,Springfield,IL,United States,62703,+1-555-0102,airport@pharmacy.com,0.08,false

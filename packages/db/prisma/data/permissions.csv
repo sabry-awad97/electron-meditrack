@@ -1,0 +1,89 @@
+name,resource,action,description
+users:create,users,create,Create users
+users:read,users,read,Read users
+users:update,users,update,Update users
+users:delete,users,delete,Delete users
+roles:create,roles,create,Create roles
+roles:read,roles,read,Read roles
+roles:update,roles,update,Update roles
+roles:delete,roles,delete,Delete roles
+products:create,products,create,Create products
+products:read,products,read,Read products
+products:update,products,update,Update products
+products:delete,products,delete,Delete products
+product:create,product,create,Create product (singular)
+product:read,product,read,Read product (singular)
+product:update,product,update,Update product (singular)
+product:delete,product,delete,Delete product (singular)
+inventory:create,inventory,create,Create inventory
+inventory:read,inventory,read,Read inventory
+inventory:update,inventory,update,Update inventory
+inventory:delete,inventory,delete,Delete inventory
+sales:create,sales,create,Create sales
+sales:read,sales,read,Read sales
+sales:update,sales,update,Update sales
+sales:delete,sales,delete,Delete sales
+sale:create,sale,create,Create sale (singular)
+sale:read,sale,read,Read sale (singular)
+sale:update,sale,update,Update sale (singular)
+sale:delete,sale,delete,Delete sale (singular)
+sale:hold,sale,hold,Hold sale
+sale:void,sale,void,Void sale
+customers:create,customers,create,Create customers
+customers:read,customers,read,Read customers
+customers:update,customers,update,Update customers
+customers:delete,customers,delete,Delete customers
+customer:create,customer,create,Create customer (singular)
+customer:read,customer,read,Read customer (singular)
+customer:update,customer,update,Update customer (singular)
+customer:delete,customer,delete,Delete customer (singular)
+category:create,category,create,Create category
+category:read,category,read,Read category
+category:update,category,update,Update category
+category:delete,category,delete,Delete category
+unit:create,unit,create,Create unit
+unit:read,unit,read,Read unit
+unit:update,unit,update,Update unit
+unit:delete,unit,delete,Delete unit
+company:create,company,create,Create company
+company:read,company,read,Read company
+company:update,company,update,Update company
+company:delete,company,delete,Delete company
+location:create,location,create,Create location
+location:read,location,read,Read location
+location:update,location,update,Update location
+location:delete,location,delete,Delete location
+reports:create,reports,create,Create reports
+reports:read,reports,read,Read reports
+reports:update,reports,update,Update reports
+reports:delete,reports,delete,Delete reports
+settings:create,settings,create,Create settings
+settings:read,settings,read,Read settings
+settings:update,settings,update,Update settings
+settings:delete,settings,delete,Delete settings
+audit:create,audit,create,Create audit
+audit:read,audit,read,Read audit
+audit:update,audit,update,Update audit
+audit:delete,audit,delete,Delete audit
+audit:export,audit,export,Export audit logs
+user:create,user,create,Create user
+user:read,user,read,Read user
+user:update,user,update,Update user
+user:delete,user,delete,Delete user
+user:reset_password,user,reset_password,Reset user password
+inventory:export,inventory,export,Export inventory data
+user:view_activity,user,view_activity,View user activity log
+user:view_sessions,user,view_sessions,View user active sessions
+user:revoke_sessions,user,revoke_sessions,Revoke user sessions
+user:lock,user,lock,Lock user account
+user:unlock,user,unlock,Unlock user account
+user:force_password_change,user,force_password_change,Force user password change
+user:reset_lockout,user,reset_lockout,Reset user lockout counter
+user:archive,user,archive,Archive user account
+user:restore,user,restore,Restore archived user account
+user:change_role,user,change_role,Change user role
+user:assign_branch,user,assign_branch,Assign user to branch
+user:view_permissions,user,view_permissions,View user permissions
+user:view_login_history,user,view_login_history,View user login history
+user:impersonate,user,impersonate,Impersonate user account
+user:export_audit,user,export_audit,Export user audit trails
